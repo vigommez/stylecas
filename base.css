@@ -1,0 +1,198 @@
+/* Base */
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: Verdana, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  color: #111827;
+  margin: 0;
+  background: #ffffff;
+}
+
+:root{
+  --border: #d1d5db;
+  --border-hover: #9ca3af;
+  --focus: #2563eb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --muted: #6b7280;
+  --field-bg: #ffffff;
+  --surface: #f9fafb;
+  --radius: 10px;
+}
+
+/* Dá “cara” de formulário centralizado mesmo dentro do iframe */
+body {
+  padding: 16px;
+}
+
+div {
+  display: block; /* override do inline-block atual */
+}
+
+/* Mantém compatibilidade com o teu HTML “em tabela”, mas com melhor espaçamento */
+div div { display: block; }
+div div div { display: block; }
+div div div div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+div div div div:last-child {
+  border-bottom: 0;
+}
+
+/* Labels */
+.formlabel {
+  display: block;
+  min-width: 160px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.formlabelerror {
+  color: var(--danger);
+}
+
+/* Campos */
+.forminput {
+  width: 100%;
+  max-width: 360px;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+textarea,
+select {
+  width: 100%;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input[type='text']:hover,
+input[type='email']:hover,
+input[type='tel']:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--border-hover);
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='tel']:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+  min-width: 0;
+  max-width: 360px;
+  min-height: 110px;
+  max-height: 220px;
+  resize: vertical;
+}
+
+/* Checkbox mais “alinhado” */
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--focus);
+}
+
+/* Erros em campos */
+.forminputerror {
+  border-color: var(--danger) !important;
+  background: var(--danger-bg) !important;
+}
+
+div.errordiv {
+  display: none;
+  margin-left: 8px;
+}
+
+div.validationError {
+  display: block;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Botão */
+input[type='submit'] {
+  appearance: none;
+  border: 1px solid #1d4ed8;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 80ms ease, filter 120ms ease;
+}
+
+input[type='submit']:hover {
+  filter: brightness(0.95);
+}
+
+input[type='submit']:active {
+  transform: translateY(1px);
+}
+
+.formbutton {
+  float: none;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+/* Mensagens */
+.validationmsg,
+.infomsg {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  margin: 8px 0 12px 0;
+}
+
+.validationmsg {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+}
+
+.infomsg {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+/* Responsivo: em telas estreitas, label fica acima do campo */
+@media (max-width: 520px) {
+  div div div div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .formlabel {
+    min-width: 0;
+  }
+
+  textarea, .forminput, input[type='text'], select {
+    max-width: 100%;
+  }
+}
